@@ -4,9 +4,9 @@
 <title>روند من | دفتر بدنسازی</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101918;color:#f2f6ec;font:16px/1.7 system-ui,Tahoma,sans-serif}main{max-width:980px;margin:auto;padding:30px 18px 60px}header{padding:42px 28px;background:linear-gradient(120deg,#153733,#202d25);border-radius:26px;margin:12px 0 20px}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.2;margin:.2em 0}h2{font-size:1.2rem;margin:0 0 12px}p{margin:.5em 0;color:#c0d0c8}.accent,strong{color:#c7f68b}section{border:1px solid #3a5049;border-radius:20px;padding:20px;background:#1a2825;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:grid;gap:4px}input,button,textarea{font:inherit;border:1px solid #587367;border-radius:10px;padding:8px 11px;color:inherit;background:#101918;min-width:0}button{cursor:pointer;background:#c7f68b;color:#16251b;font-weight:bold}button.secondary{background:#263c35;color:#eef6e9}textarea{width:100%;resize:vertical}form>*{margin-bottom:12px}article{padding:14px 0;border-top:1px solid #3a5049}article img{width:min(190px,100%);display:block;border-radius:12px;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}canvas{width:100%;height:auto;background:#101918;border-radius:12px}#status{min-height:1.7em}small{color:#c0d0c8}
-</style>
+a{color:#c7f68b}nav{margin-top:16px}#meal-plan li{margin-block:8px}#meal-plan h3{margin:22px 0 8px}</style>
 <main>
-<header><div class="accent">دفتر ثبت بدنسازی</div><h1>روند من</h1><p>وزن، دور کمر، عملکرد تمرین و عکس‌های پیشرفت را یک‌جا ثبت کن.</p></header>
+<header><div class="accent">دفتر ثبت بدنسازی</div><h1>روند من</h1><p>وزن، دور کمر، عملکرد تمرین و عکس‌های پیشرفت را یک‌جا ثبت کن.</p><nav aria-label="بخش‌های صفحه"><a href="#meal-plan">برنامهٔ غذایی</a> · <a href="#form">ثبت روند</a></nav></header>
 <section><h2>خلاصهٔ روند</h2><p id="summary"></p><canvas id="chart" width="800" height="230" aria-label="نمودار وزن به ترتیب تاریخ"></canvas></section>
 <section><h2>ثبت اندازه‌گیری</h2><form id="form"><div class="grid">
 <label>تاریخ<input name="day" type="date" required></label>
@@ -20,6 +20,42 @@
 <button>ذخیرهٔ ثبت</button></form><p id="status" role="status"></p></section>
 <section><h2>سوابق و پشتیبان</h2><p>سوابق و عکس‌ها در همین مرورگر ذخیره می‌شوند. برای جابه‌جایی دستگاه یا قبل از پاک کردن داده‌های مرورگر، پشتیبان بگیر. فایل پشتیبان شامل عکس‌ها و اطلاعاتی است که ثبت کرده‌ای.</p>
 <div class="actions"><button id="export" class="secondary">دریافت پشتیبان</button><button id="restore" class="secondary">وارد کردن پشتیبان</button><input id="import" type="file" accept=".json,application/json" hidden></div><div id="entries"></div></section>
+<section id="meal-plan">
+<h2>برنامهٔ غذایی ۱۴ روز اول</h2>
+<p>هدف شروع حدود ۲۳۰۰ کیلوکالری و ۱۵۰ تا ۱۷۰ گرم پروتئین در روز است. این نقطهٔ شروع آزمایشی است، چون جنسیت، تحرک خارج باشگاه، دریافت فعلی و سابقهٔ پزشکی مشخص نیست. در صورت بیماری کلیه، دیابت تحت درمان دارویی یا رژیم درمانی، هدف پروتئین و کالری را با متخصص هماهنگ کن.</p>
+<h3>منوی پایه</h3>
+<p>همهٔ وزن‌ها برای بخش خوراکی است. برنج، گوشت، مرغ و حبوبات را پس از پخت وزن کن. روغن سهم خودت را جدا حساب کن. برای ماست، برچسب محصول را ملاک بگیر.</p>
+<ul>
+<li>۷:۰۰ روز تمرین • یک موز کوچک (۱۰۰ گرم بدون پوست) و ۲۰ گرم سنگک. روز بدون تمرین این دو را کنار صبحانه یا میان‌وعده بخور.</li>
+<li>۱۰:۱۵ روز تمرین • املت با ۳ تخم‌مرغ کامل، ۱۸۰ گرم سفیده و گوجه، همراه ۶۰ گرم سنگک و خیار. اگر روغن استفاده می‌کنی، مقدارش را جدا در کالری ثبت کن. این وعده حدود ۴۵ گرم پروتئین دارد.</li>
+<li>ناهار • ۱۵۰ گرم جوجه یا سینهٔ مرغ، ۱۸۰ گرم برنج، ۲۰۰ گرم سالاد شیرازی، ۱۵۰ گرم ماست کم‌چرب، ۱۰ گرم روغن برای سهم غذا و سالاد.</li>
+<li>عصرانه • ۲۰۰ گرم ماست پرپروتئین (حدود ۲۰ گرم پروتئین طبق برچسب)، ۲۰ گرم مغز بی‌نمک و یک سیب متوسط.</li>
+<li>شام • ۲۰۰ گرم عدس پخته، ۱۰۰ گرم گوشت گوساله کم‌چرب، ۲۵۰ گرم سبزیجات و ۵ گرم روغن.</li>
+</ul>
+<p>جمع نمونه حدود ۲۲۰۰ تا ۲۳۵۰ کیلوکالری و ۱۵۵ تا ۱۷۰ گرم پروتئین است. دستور پخت، نوع گوشت، نان و لبنیات روی جمع اثر دارند.</p>
+<h3>چرخش هفتگی با سفرهٔ خانواده</h3>
+<p>صبحانه و میان‌وعده‌ها را از منوی پایه بردار. مقدارهای زیر مربوط به ناهار است و شام طبق منوی پایه می‌ماند. برنج، سالاد و ماستِ ناهار ثابت‌اند. در خورش‌ها روغن سهم خودت را در کالری ثبت کن و روغن جدا اضافه نکن. سهم خورش و پروتئین جایگزین را با برچسب یا مواد دستور پخت حساب کن، چون کالری خورش‌ها یکسان نیست.</p>
+<ul>
+<li>شنبه • جوجهٔ منوی پایه.</li>
+<li>یکشنبه • قورمه‌سبزی با ۱۵۰ گرم گوشت کم‌چرب پخته و حدود ۱۰۰ گرم بخش سبزی و لوبیا.</li>
+<li>دوشنبه • ۱۸۰ گرم ماهی کبابی. برای ماهی چرب، روغن اضافهٔ ناهار را حذف کن.</li>
+<li>سه‌شنبه • قیمه با ۱۵۰ گرم گوشت کم‌چرب پخته و حدود ۱۰۰ گرم بخش لپه و سس.</li>
+<li>چهارشنبه • ۱۵۰ گرم مرغ زرشک‌پلو و ۱۵ گرم زرشک، همراه سهم برنج.</li>
+<li>پنجشنبه • ۱۵۰ گرم کباب تابه‌ای یا کباب برگ کم‌چرب، همراه سهم برنج و گوجهٔ کبابی.</li>
+<li>جمعه • جوجه یا ماهی، با همان مقدارهای بالا.</li>
+</ul>
+<h3>اندازه‌گیری و تصمیم بعد از ۱۴ روز</h3>
+<ul>
+<li>هر صبح بعد از دستشویی و قبل از صبحانه وزن را ثبت کن. میانگین هفتهٔ اول و دوم را مقایسه کن.</li>
+<li>هفته‌ای یک‌بار صبح، دور کمر را در نقطهٔ ثابت، پس از بازدم معمولی، بدون فشار متر بگیر. هر دو هفته در نور، فاصله و حالت ثابت عکس بگیر.</li>
+<li>برای ۲ تا ۳ حرکت اصلی، وزنه و تعداد تکرار را ثبت کن. هدف اولیه حدود ۳۰۰ تا ۷۰۰ گرم کاهش وزن در هفته همراه با حفظ عملکرد تمرین است. اگر دور کمر کمتر و عملکرد ثابت یا بهتر است، مقدار غذا را فعلاً حفظ کن.</li>
+<li>اگر وزن و دور کمر هر دو ثابت ماندند و بیشتر روزها برنامه را اجرا کردی، روزی حدود ۱۰۰ تا ۱۵۰ کیلوکالری از سهم نان، برنج یا روغن کم کن. اگر افت وزن بالاتر از حدود ۸۰۰ گرم در هفته ادامه پیدا کرد یا عملکرد تمرین پیوسته افت کرد، حدود ۱۰۰ تا ۱۵۰ کیلوکالری اضافه کن و دوباره روند را بسنج.</li>
+<li>درصد چربی را فقط اگر با روش ثابتی اندازه می‌گیری وارد کن. عکس، وزن، دور کمر و رکورد تمرین برای بررسی روند کنار هم استفاده می‌شوند.</li>
+</ul>
+<p><a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html">CDC، کاهش وزن تدریجی</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/">ISSN، پروتئین و تمرین</a></p>
+<p><a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner">NIDDK، برآورد نیاز انرژی بر اساس فعالیت</a></p>
+</section>
 </main>
 <script src="tracker.js"></script>
 </html>
