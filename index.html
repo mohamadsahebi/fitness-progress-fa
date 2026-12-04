@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روند من | دفتر بدنسازی</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101918;color:#f2f6ec;font:16px/1.7 system-ui,Tahoma,sans-serif}main{max-width:980px;margin:auto;padding:30px 18px 60px}header{padding:42px 28px;background:linear-gradient(120deg,#153733,#202d25);border-radius:26px;margin:12px 0 20px}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.2;margin:.2em 0}h2{font-size:1.2rem;margin:0 0 12px}p{margin:.5em 0;color:#c0d0c8}.accent,strong{color:#c7f68b}section{border:1px solid #3a5049;border-radius:20px;padding:20px;background:#1a2825;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:grid;gap:4px}input,button,textarea{font:inherit;border:1px solid #587367;border-radius:10px;padding:8px 11px;color:inherit;background:#101918;min-width:0}button{cursor:pointer;background:#c7f68b;color:#16251b;font-weight:bold}button.secondary{background:#263c35;color:#eef6e9}textarea{width:100%;resize:vertical}form>*{margin-bottom:12px}article{padding:14px 0;border-top:1px solid #3a5049}article img{width:min(190px,100%);display:block;border-radius:12px;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}canvas{width:100%;height:auto;background:#101918;border-radius:12px}#status{min-height:1.7em}small{color:#c0d0c8}
+</style>
+<main>
+<header><div class="accent">دفتر ثبت بدنسازی</div><h1>روند من</h1><p>وزن، دور کمر، عملکرد تمرین و عکس‌های پیشرفت را یک‌جا ثبت کن.</p></header>
+<section><h2>خلاصهٔ روند</h2><p id="summary"></p><canvas id="chart" width="800" height="230" aria-label="نمودار وزن به ترتیب تاریخ"></canvas></section>
+<section><h2>ثبت اندازه‌گیری</h2><form id="form"><div class="grid">
+<label>تاریخ<input name="day" type="date" required></label>
+<label>وزن (کیلوگرم)<input name="weight" type="number" step=".1" min="1" max="500"></label>
+<label>دور کمر (سانتی‌متر)<input name="waist" type="number" step=".1" min="1" max="350"></label>
+<label>درصد چربی (اختیاری)<input name="fat" type="number" step=".1" min="1" max="80"></label>
+<label>کالری روز<input name="calories" type="number" min="1" max="12000"></label>
+<label>پروتئین (گرم)<input name="protein" type="number" min="1" max="600"></label>
+</div><label>تمرین یا یادداشت<textarea name="note" maxlength="2000" placeholder="مثلاً پرس سینه، ۶۰ کیلوگرم × ۸ تکرار"></textarea></label>
+<label>عکس پیشرفت (اختیاری)<input name="photo" type="file" accept="image/*"></label>
+<button>ذخیرهٔ ثبت</button></form><p id="status" role="status"></p></section>
+<section><h2>سوابق و پشتیبان</h2><p>سوابق و عکس‌ها در همین مرورگر ذخیره می‌شوند. برای جابه‌جایی دستگاه یا قبل از پاک کردن داده‌های مرورگر، پشتیبان بگیر. فایل پشتیبان شامل عکس‌ها و اطلاعاتی است که ثبت کرده‌ای.</p>
+<div class="actions"><button id="export" class="secondary">دریافت پشتیبان</button><button id="restore" class="secondary">وارد کردن پشتیبان</button><input id="import" type="file" accept=".json,application/json" hidden></div><div id="entries"></div></section>
+</main>
+<script src="tracker.js"></script>
+</html>
