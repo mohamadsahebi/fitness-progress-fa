@@ -120,7 +120,7 @@ async function render() {
     remove.className = 'secondary';
     remove.textContent = 'حذف ثبت';
     remove.onclick = async () => {
-      if (!confirm('این ثبت و عکس آن حذف شود؟')) return;
+      if (!confirm('این ثبت از این مرورگر حذف شود؟ نسخهٔ احتمالی عکس در GitHub باقی می‌ماند.')) return;
       try {await transact('readwrite',store => store.delete(row.id));await render();}
       catch (error) {report(error);}
     };
@@ -144,6 +144,7 @@ form.onsubmit = async event => {
     form.elements.day.value = localDay;
     await render();
     status.textContent = 'ثبت ذخیره شد.';
+    if (row.photo) document.dispatchEvent(new CustomEvent('progress-photo-saved',{detail:row}));
   } catch (error) {report(error);}
   finally {button.disabled = false;}
 };
