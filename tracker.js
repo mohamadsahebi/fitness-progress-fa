@@ -3,6 +3,8 @@ const byId = name => document.getElementById(name);
 const form = byId('form');
 const status = byId('status');
 const labels = {weight:'وزن', waist:'دور کمر', fat:'چربی', calories:'کالری', protein:'پروتئین'};
+const habits = {addedSugar:'قند افزوده', artificialSweetener:'شیرین‌کنندهٔ مصنوعی', junkFood:'جانک‌فود'};
+const habitValues = new Map([['yes','مصرف کردم'],['no','مصرف نکردم']]);
 const limits = {weight:500, waist:350, fat:80, calories:12000, protein:600};
 const fa = new Intl.NumberFormat('fa-IR', {maximumFractionDigits:2});
 const dateFormat = new Intl.DateTimeFormat('fa-IR', {dateStyle:'medium',timeZone:'UTC'});
@@ -105,7 +107,10 @@ async function render() {
     const heading = document.createElement('strong');
     heading.textContent = dateFormat.format(new Date(row.day));
     const details = document.createElement('p');
-    details.textContent = Object.keys(labels).filter(key => row[key]).map(key => labels[key]+' '+fa.format(row[key])).join(' • ');
+    details.textContent = [
+      ...Object.keys(labels).filter(key => row[key]).map(key => labels[key]+' '+fa.format(row[key])),
+      ...Object.keys(habits).filter(key => habitValues.has(row[key])).map(key => habits[key]+' ⁝ '+habitValues.get(row[key]))
+    ].join(' • ');
     const note = document.createElement('p');
     note.textContent = row.note;
     article.append(heading,details,note);
@@ -136,8 +141,12 @@ form.onsubmit = async event => {
     const data = new FormData(form);
     const row = {id:crypto.randomUUID(),day:data.get('day'),note:data.get('note').trim(),photo:await readPhoto(data.get('photo'))};
     for (const key of Object.keys(labels)) if (data.get(key)) row[key] = Number(data.get(key));
-    if (!row.note && !row.photo && !Object.keys(labels).some(key => row[key])) {
-      throw {messageFa:'حداقل یک اندازه‌گیری، عکس یا یادداشت وارد کن.'};
+    for (const key of Object.keys(habits)) {
+      if (habitValues.has(data.get(key))) row[key] = data.get(key);
+    }
+    if (!row.note && !row.photo && !Object.keys(labels).some(key => row[key]) &&
+        !Object.keys(habits).some(key => row[key])) {
+      throw {messageFa:'حداقل یک اندازه‌گیری، عکس، یادداشت یا وضعیت مصرف را وارد کن.'};
     }
     await transact('readwrite',store => store.add(row));
     form.reset();
@@ -172,6 +181,11 @@ byId('import').onchange = async event => {
       for (const key of Object.keys(labels)) {
         if (row[key] === undefined) continue;
         if (!Number.isFinite(row[key]) || row[key]<1 || row[key]>limits[key]) throw Error();
+        entry[key] = row[key];
+      }
+      for (const key of Object.keys(habits)) {
+        if (row[key] === undefined) continue;
+        if (!habitValues.has(row[key])) throw Error();
         entry[key] = row[key];
       }
       return entry;
